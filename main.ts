@@ -52,6 +52,20 @@ function checkFortune(text: string): number {
   if (text.includes("  ")) {
     throw new Error("fortune must have no double spaces");
   }
+  if (text.includes("\t")) {
+    throw new Error("fortune must have no tab characters");
+  }
+  // The brief asks for one sentence: exactly one sentence terminator,
+  // and it must be the final character. Without this a pasted line
+  // with two sentences or a trailing question mark would slip through.
+  const terminators = [...text].filter(
+    (c) => c === "." || c === "!" || c === "?",
+  ).length;
+  if (terminators !== 1 || !text.endsWith(".")) {
+    throw new Error(
+      "fortune must be a single sentence ending in one period",
+    );
+  }
   return length;
 }
 
